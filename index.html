@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>SKY RUNNER</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#8fd3ff;touch-action:none;user-select:none;-webkit-user-select:none;font-family:system-ui,sans-serif}
+#app,canvas{position:fixed;inset:0;display:block}
+#hud{position:fixed;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;color:#fff;font-weight:700;font-size:22px;text-shadow:0 2px 4px #0006;pointer-events:none}
+#msg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:24px;font-weight:700;line-height:1.8;white-space:pre-line;text-shadow:0 2px 6px #0008;pointer-events:none;padding:24px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="hud"><span id="sc">0</span><span id="co">🪙 0</span></div>
+<div id="msg">SKY RUNNER
+اسحب يميناً أو يساراً للتحرك
+لأعلى للقفز • لأسفل للانزلاق
+المس للبدء</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

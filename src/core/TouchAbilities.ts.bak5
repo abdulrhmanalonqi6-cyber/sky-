@@ -1,0 +1,38 @@
+// نقرة = قفز | نقرتان = انزلاق | 3 = مغناطيس | 4 = فقاعة
+type SR = { live(): boolean; jump(): void; dive(): void; magnet(): void; bubble(): void };
+const api = (): SR | undefined => (window as unknown as { __sr?: SR }).__sr;
+
+const WINDOW_MS = 320, MAX_TAP_MS = 250, MAX_MOVE = 14;
+const CD = { magnet: 12000, bubble: 18000 };
+const until = { magnet: 0, bubble: 0 };
+let count = 0, lastTap = -Infinity, downT = 0, x0 = 0, y0 = 0, pid = -1;
+
+const st = document.createElement('style');
+st.textContent = 'canvas{touch-action:none}';
+document.head.appendChild(st);
+
+function fire(n: number, now: number): void {
+  const a = api();
+  if (!a || !a.live()) return;
+  if (n === 1) a.jump();
+  else if (n === 2) a.dive();
+  else if (n === 3) { if (now >= until.magnet) { until.magnet = now + CD.magnet; a.magnet(); } }
+  else if (now >= until.bubble) { until.bubble = now + CD.bubble; a.bubble(); }
+}
+
+window.addEventListener('pointerdown', (e) => {
+  if (pid !== -1 || !(e.target instanceof HTMLCanvasElement)) return;
+  pid = e.pointerId; downT = performance.now(); x0 = e.clientX; y0 = e.clientY;
+});
+window.addEventListener('pointerup', (e) => {
+  if (e.pointerId !== pid) return;
+  pid = -1;
+  const now = performance.now();
+  if (now - downT > MAX_TAP_MS || Math.hypot(e.clientX - x0, e.clientY - y0) > MAX_MOVE) return;
+  count = now - lastTap <= WINDOW_MS ? count + 1 : 1;
+  lastTap = now;
+  const n = Math.min(count, 4);
+  if (count >= 4) count = 0;
+  fire(n, now);
+});
+window.addEventListener('pointercancel', () => { pid = -1; });
