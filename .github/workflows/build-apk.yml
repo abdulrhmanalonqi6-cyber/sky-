@@ -35,6 +35,10 @@ jobs:
           npx cap add android || true
           npx cap sync android
 
+      - name: Fix Kotlin duplicate class
+        run: |
+          echo 'dependencies { implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22")) }' >> android/app/build.gradle
+
       - name: Build Debug APK
         run: |
           cd android
