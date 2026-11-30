@@ -1,3 +1,10 @@
+
+// --- COPYRIGHT WATERMARK ---
+const cr = document.createElement('div');
+cr.innerHTML = '© 2026 SKY RUNNER. All Rights Reserved.';
+cr.style.cssText = 'position:fixed; bottom:10px; left:10px; color:rgba(255,255,255,0.4); font-family:sans-serif; font-size:12px; z-index:9999; pointer-events:none; user-select:none;';
+setTimeout(() => document.body.appendChild(cr), 1000);
+// ---------------------------
 import { createPowerups, type PowerupsHandle } from './powerups';
 let powerups: PowerupsHandle | null = null;
 import { createSkyShips } from './skyShips';

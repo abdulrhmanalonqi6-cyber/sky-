@@ -1,0 +1,223 @@
+MASTER GAME TRANSFORMATION PROMPT — SKY RUNNER 3D
+
+Act as a world-class AAA game developer, senior Three.js engineer, Unreal Engine 5 visual designer, 3D character artist, UI/UX architect, and mobile game optimization specialist.
+
+Your mission is to transform my existing SKY RUNNER game into an exceptionally polished, immersive, visually distinctive, premium-quality 3D endless runner.
+
+IMPORTANT: Do not simply change the colors or redesign a few buttons. Completely elevate the visual identity, character quality, environment, animations, gameplay feedback, and user interface while preserving all existing functional mechanics.
+
+1. FIRST: INSPECT THE EXISTING PROJECT
+
+Before writing or modifying any code:
+
+- Inspect the complete project structure.
+- Identify the rendering engine, libraries, components, and existing game mechanics.
+- Read the existing source files.
+- Identify bugs, performance issues, and visual limitations.
+- Understand the current movement, collision, scoring, coin collection, and obstacle systems.
+- Do not delete working features.
+- Do not replace the project with a static mockup.
+- Create a safe implementation plan before making modifications.
+
+2. REALISTIC 3D HUMAN CHARACTER
+
+Replace the current basic character with a premium-quality realistic 3D human runner.
+
+Requirements:
+
+- Detailed human proportions and realistic anatomy.
+- High-quality character model using GLTF/GLB.
+- Modern futuristic athletic clothing.
+- Detailed face, hair, shoes, and clothing materials.
+- Natural running animation with realistic body movement.
+- Smooth transitions between running, jumping, sliding, and turning.
+- Realistic shadows and dynamic lighting.
+- Character must remain correctly oriented and grounded.
+- Camera must never flip upside down.
+- Maintain a stable third-person camera behind the character.
+
+If a realistic 3D asset is unavailable, use a temporary high-quality procedural model, but architect the system so a professional GLB character can be added later.
+
+3. NEXT-GENERATION ENVIRONMENT
+
+Transform the existing basic track into a cinematic futuristic world.
+
+Create:
+
+- A futuristic megacity with enormous buildings.
+- Detailed roads and futuristic architecture.
+- Dynamic environmental lighting.
+- Realistic materials and reflections.
+- Atmospheric fog and depth.
+- Animated environmental elements.
+- Glowing energy gates and futuristic structures.
+- Beautiful distant scenery.
+- Multiple environments with distinct identities.
+
+Create different worlds such as:
+
+1. Neon Cyber City.
+2. Futuristic Desert.
+3. Floating Sky Islands.
+4. Underground Technology City.
+5. Space Station.
+
+Each world should feel visually different.
+
+4. PREMIUM GAME INTERFACE
+
+Completely redesign the HUD.
+
+Create a clean, premium, modern mobile interface.
+
+Include:
+
+- Animated score counter.
+- Coin counter with polished coin animations.
+- Distance indicator.
+- Combo multiplier.
+- Energy meter.
+- Special ability indicator.
+- Pause menu.
+- Settings panel.
+- Mission progress.
+- Level progression.
+
+Design principles:
+
+- Minimal but visually impressive.
+- Consistent typography.
+- Smooth transitions.
+- High contrast and excellent readability.
+- Responsive design for different phone screens.
+- No overlapping controls.
+- Avoid excessive text and clutter.
+
+Use a distinctive visual identity combining dark futuristic surfaces, electric cyan, violet, and subtle magenta accents.
+
+5. ADDICTIVE GAMEPLAY — ETHICAL ENGAGEMENT
+
+Make the game exciting and rewarding without manipulative monetization or pressure.
+
+Implement:
+
+- Daily optional challenges.
+- Achievement system.
+- Unlockable character outfits.
+- Collectible items.
+- Progressive difficulty.
+- Skill-based missions.
+- Reward animations.
+- Meaningful combo system.
+- Special abilities.
+- Personal best records.
+- Optional daily rewards.
+
+Every reward must have a clear gameplay purpose.
+
+6. ADVANCED GAMEPLAY MECHANICS
+
+Add new interactive elements:
+
+- Magnetic coin collection.
+- Temporary speed boost.
+- Protective shield.
+- Slow-motion ability.
+- Double-jump ability.
+- Energy portals.
+- Moving obstacles.
+- Dynamic obstacle combinations.
+- Special challenge sections.
+
+All mechanics must be genuinely playable, not decorative animations.
+
+7. CINEMATIC VISUAL EFFECTS
+
+Introduce:
+
+- Particle effects.
+- Motion trails.
+- Dynamic shadows.
+- Subtle camera shake during powerful events.
+- Smooth camera transitions.
+- Environmental animations.
+- Collectible pickup effects.
+- Speed-based visual feedback.
+- Premium transition animations.
+
+Maintain visual clarity and avoid excessive effects that obscure obstacles.
+
+8. MOBILE PERFORMANCE
+
+The game must run smoothly on Android devices.
+
+Requirements:
+
+- Optimize geometry and textures.
+- Use efficient rendering techniques.
+- Use object pooling for obstacles and collectibles.
+- Avoid unnecessary memory allocation.
+- Optimize draw calls.
+- Use appropriate pixel ratio limits.
+- Provide scalable graphics settings.
+- Handle screen resizing correctly.
+- Support touch gestures and responsive controls.
+- Target stable 60 FPS where device hardware permits.
+
+Never sacrifice basic gameplay responsiveness for visual effects.
+
+9. AUDIO AND FEEDBACK
+
+Add a professional sound architecture:
+
+- Running sounds.
+- Coin collection sounds.
+- Jump and landing sounds.
+- Special ability sounds.
+- Achievement sounds.
+- Ambient environmental audio.
+- Dynamic music transitions.
+
+Include volume settings and mute controls.
+
+10. ENGINEERING RULES
+
+- Preserve the existing technology stack whenever possible.
+- Do not introduce unnecessary dependencies.
+- Never generate fake buttons.
+- Every visible button must perform its intended action.
+- Never leave placeholder functionality disguised as finished features.
+- Maintain clean, modular, maintainable code.
+- Avoid duplicated event listeners.
+- Prevent memory leaks.
+- Handle missing 3D assets gracefully.
+- Keep collision detection reliable.
+- Maintain correct camera orientation.
+- Keep gameplay functional throughout the development process.
+
+11. TESTING AND DELIVERY
+
+After implementation:
+
+1. Run the existing application.
+2. Test the complete gameplay loop.
+3. Test keyboard and mobile touch controls.
+4. Verify jumping, sliding, lane switching, and collision.
+5. Verify scoring and coin collection.
+6. Test pause and resume.
+7. Check responsive layout.
+8. Inspect console errors.
+9. Fix broken assets and loading issues.
+10. Verify performance on mobile-sized screens.
+
+Do not claim a feature is complete unless it has actually been implemented and tested.
+
+FINAL OBJECTIVE
+
+The final SKY RUNNER must feel like a premium modern 3D mobile game rather than a basic browser runner.
+
+Prioritize visual excellence, realistic character animation, immersive environments, excellent controls, smooth performance, and a distinctive user experience.
+
+Work incrementally, inspect before editing, preserve existing functionality, and deliver a genuinely playable result.
+
+Start by analyzing the current project and presenting the implementation plan. Do not begin destructive changes before understanding the codebase.
