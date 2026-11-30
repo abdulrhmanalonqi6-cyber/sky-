@@ -1,3 +1,4 @@
+import { createDebugOverlay } from "./engine/DebugOverlay";
 
 // --- COPYRIGHT WATERMARK ---
 const cr = document.createElement('div');
@@ -32,6 +33,7 @@ const $ = (id: string) => document.getElementById(id)!;
 const sc = $('sc'), co = $('co'), msg = $('msg');
 
 const renderer = new THREE.WebGLRenderer({ antialias: false });
+const debugOverlay = createDebugOverlay(renderer);
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 $('app').appendChild(renderer.domElement);
 const scene = new THREE.Scene();
@@ -433,6 +435,7 @@ renderer.setAnimationLoop(() => {
   fx.update(dt);
   scenery.update(dt, z);
   renderer.render(scene, cam);
+  debugOverlay?.tick();
 });
 
 // === PHASE 1: UI & NAVIGATION HOOK ===
