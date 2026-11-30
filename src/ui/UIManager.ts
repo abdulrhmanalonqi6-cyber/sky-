@@ -182,6 +182,7 @@ export class UIManager {
           <div class="sr-hero sr-aaa-hero">
             <h1 class="sr-title sr-aaa-logo">SKY RUNNER</h1>
             <div class="sr-best-chip">🏆 ${pd.bestScore}</div>
+            <div class="sr-best-chip">🪙 ${pd.coins} · 🏃 ${pd.totalRuns}</div>
           </div>
 
           <div class="sr-aaa-bottom">
