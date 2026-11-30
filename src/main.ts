@@ -197,8 +197,7 @@ const pwrEl = document.createElement("div");
 pwrEl.id = "sr-powers";
 document.body.appendChild(pwrEl);
 let onGround = true, dead = false, started = false, deadAt = 0, nextZ = 0;
-let best = 0;
-try { best = +(localStorage.getItem('sr_best') || 0); } catch { /* ignore */ }
+let best = playerData.data.bestScore;
 const score = () => Math.floor(-z / 2) + coins * 10 + bonusPts;
 let currentStage = 1;
 // شريط التقدم الإدماني للمرحلة 2 (0 -> 2000)
