@@ -158,6 +158,7 @@ function enterLandscape(): void {
   window.setTimeout(() => document.body.classList.toggle('need-rotate', window.innerHeight > window.innerWidth), 1500);
 }
 window.addEventListener('resize', () => { if (window.innerWidth >= window.innerHeight) document.body.classList.remove('need-rotate'); });
+el<HTMLButtonElement>('enter').onclick = () => { enterLandscape(); el('splash').style.display = 'none'; };
 
 const saved = localStorage.getItem('sr_hub_user');
 if (saved) el<HTMLInputElement>('u').value = saved;

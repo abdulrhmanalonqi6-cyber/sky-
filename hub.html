@@ -15,7 +15,17 @@ button{background:#0ff;border:0;font-weight:bold}
 #rot{display:none;position:fixed;left:0;right:0;bottom:200px;z-index:4;text-align:center;color:#0ff;font:16px monospace;padding:8px;pointer-events:none}
 body.need-rotate #rot{display:block}
 @media (orientation:portrait){#top{left:0;max-width:none}}
+#splash{position:fixed;inset:0;z-index:10;background:#0b1020;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#splash h1{margin:0 0 18px;font:bold 22px monospace;color:#0ff;letter-spacing:2px}
+#splash button{font:bold 22px monospace;padding:16px 28px;border-radius:12px;background:#0ff;color:#000;border:0}
+#splash p{margin:16px 0 0;color:#8ab;font:13px monospace}
 </style></head><body>
+<div id="splash">
+  <h1>SKY RUNNER VERSE</h1>
+  <button id="enter">TAP TO ENTER</button>
+  <p>The screen will turn to landscape</p>
+</div>
+
 <div id="rot">Rotate your phone to landscape</div>
 <div id="top">
   <div id="login">
