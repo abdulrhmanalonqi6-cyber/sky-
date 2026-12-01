@@ -150,11 +150,19 @@ const net = new NetClient(base, {
   onSnap: (list) => applySnap(list),
 });
 
+function enterLandscape(): void {
+  const d = document.documentElement;
+  const o = screen.orientation as unknown as { lock?: (x: string) => Promise<void> };
+  const fs: Promise<void> = d.requestFullscreen ? d.requestFullscreen() : Promise.resolve();
+  fs.then(() => (o.lock ? o.lock('landscape') : undefined)).catch(() => { /* not allowed: the rotate hint covers it */ });
+}
+
 const saved = localStorage.getItem('sr_hub_user');
 if (saved) el<HTMLInputElement>('u').value = saved;
 el<HTMLButtonElement>('go').onclick = async () => {
   const u = el<HTMLInputElement>('u').value.trim();
   const p = el<HTMLInputElement>('p').value;
+  enterLandscape();
   status = 'logging in...'; refresh();
   try {
     await net.auth(u, p);

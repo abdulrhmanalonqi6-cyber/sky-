@@ -3,19 +3,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>SKY RUNNER VERSE - Hub</title>
 <style>
-html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font:14px monospace;color:#cfe}
+html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font:13px monospace;color:#cfe}
 canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
-#top{position:fixed;top:0;left:0;right:0;padding:8px 10px;background:#000a;z-index:3}
-#login{margin-bottom:6px}
-input,button{font:16px monospace;padding:8px;margin:2px;border-radius:6px;border:1px solid #345;background:#fff;color:#000}
+#top{position:fixed;top:0;right:0;max-width:62vw;padding:6px 8px;background:#000a;z-index:3;text-align:right}
+#login{margin-bottom:4px}
+input,button{font:15px monospace;padding:6px;margin:2px;border-radius:6px;border:1px solid #345;background:#fff;color:#000}
+input{width:96px}
 button{background:#0ff;border:0;font-weight:bold}
-#pad{position:fixed;left:24px;bottom:calc(32px + env(safe-area-inset-bottom));width:150px;height:150px;border-radius:50%;background:#ffffff14;border:2px solid #0ff6;z-index:3;touch-action:none}
-#knob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#0ff8}
+#pad{position:fixed;left:calc(24px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom));width:140px;height:140px;border-radius:50%;background:#ffffff14;border:2px solid #0ff6;z-index:3;touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:#0ff8}
+#rot{display:none;position:fixed;inset:0;z-index:9;background:#0b1020;color:#0ff;align-items:center;justify-content:center;text-align:center;font:20px monospace;padding:24px}
+@media (orientation:portrait){#rot{display:flex}}
 </style></head><body>
+<div id="rot">Rotate your phone to landscape<br>(turn on Auto-rotate if nothing happens)</div>
 <div id="top">
   <div id="login">
-    <input id="u" placeholder="username" size="9" autocapitalize="none" autocomplete="off">
-    <input id="p" type="password" placeholder="password" size="9">
+    <input id="u" placeholder="username" autocapitalize="none" autocomplete="off">
+    <input id="p" type="password" placeholder="password">
     <button id="go">Join</button>
   </div>
   <div id="st">not connected</div>
