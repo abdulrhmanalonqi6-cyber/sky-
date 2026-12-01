@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { NetClient } from '../net/NetClient';
 import { createDebugOverlay } from '../engine/DebugOverlay';
 import type { PlayerState } from '../../shared/protocol';
+import { loadAvatarModel, modelAvatar, type ModelAvatar } from './avatarModel';
 
 const ARENA = 50; // must match shared/protocol.ts
 const el = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
@@ -59,7 +60,7 @@ for (let i = 0; i < 40; i++) {
 }
 
 // ---------------------------------------------------------------- avatars
-interface Avatar { g: THREE.Group; tx: number; tz: number }
+interface Avatar { g: THREE.Group; tx: number; tz: number; m?: ModelAvatar | null }
 const avatars = new Map<string, Avatar>();
 
 function colorFor(name: string): THREE.Color {
@@ -124,10 +125,11 @@ function applySnap(list: PlayerState[]): void {
     seen.add(p.id);
     let a = avatars.get(p.id);
     if (!a) {
-      const g = makeAvatar(p.name, p.id === net.id);
+      const m = modelAvatar(p.name, p.id === net.id);
+      const g = m ? m.group : makeAvatar(p.name, p.id === net.id);
       g.position.set(p.x, 0, p.z);
       scene.add(g);
-      a = { g, tx: p.x, tz: p.z };
+      a = { g, tx: p.x, tz: p.z, m };
       avatars.set(p.id, a);
     }
     a.tx = p.x;
@@ -221,14 +223,17 @@ window.addEventListener('resize', () => {
 });
 
 const overlay = createDebugOverlay(renderer); // add ?debug=1 to the URL
+void loadAvatarModel();
 const clock = new THREE.Clock();
 const camGoal = new THREE.Vector3();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.1);
   const k = 1 - Math.exp(-12 * dt);
   avatars.forEach((a) => {
-    a.g.position.x += (a.tx - a.g.position.x) * k;
-    a.g.position.z += (a.tz - a.g.position.z) * k;
+    const vx = a.tx - a.g.position.x, vz = a.tz - a.g.position.z;
+    a.g.position.x += vx * k;
+    a.g.position.z += vz * k;
+    if (a.m) a.m.update(dt, Math.hypot(vx, vz) > 0.08, vx, vz);
   });
   const me = avatars.get(net.id);
   if (me) {
