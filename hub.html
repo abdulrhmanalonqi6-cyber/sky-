@@ -12,10 +12,11 @@ input{width:96px}
 button{background:#0ff;border:0;font-weight:bold}
 #pad{position:fixed;left:calc(24px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom));width:140px;height:140px;border-radius:50%;background:#ffffff14;border:2px solid #0ff6;z-index:3;touch-action:none}
 #knob{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:#0ff8}
-#rot{display:none;position:fixed;inset:0;z-index:9;background:#0b1020;color:#0ff;align-items:center;justify-content:center;text-align:center;font:20px monospace;padding:24px}
-@media (orientation:portrait){#rot{display:flex}}
+#rot{display:none;position:fixed;left:0;right:0;bottom:200px;z-index:4;text-align:center;color:#0ff;font:16px monospace;padding:8px;pointer-events:none}
+body.need-rotate #rot{display:block}
+@media (orientation:portrait){#top{left:0;max-width:none}}
 </style></head><body>
-<div id="rot">Rotate your phone to landscape<br>(turn on Auto-rotate if nothing happens)</div>
+<div id="rot">Rotate your phone to landscape</div>
 <div id="top">
   <div id="login">
     <input id="u" placeholder="username" autocapitalize="none" autocomplete="off">

@@ -154,8 +154,10 @@ function enterLandscape(): void {
   const d = document.documentElement;
   const o = screen.orientation as unknown as { lock?: (x: string) => Promise<void> };
   const fs: Promise<void> = d.requestFullscreen ? d.requestFullscreen() : Promise.resolve();
-  fs.then(() => (o.lock ? o.lock('landscape') : undefined)).catch(() => { /* not allowed: the rotate hint covers it */ });
+  fs.then(() => (o.lock ? o.lock('landscape') : undefined)).catch(() => { /* not allowed: the hint covers it */ });
+  window.setTimeout(() => document.body.classList.toggle('need-rotate', window.innerHeight > window.innerWidth), 1500);
 }
+window.addEventListener('resize', () => { if (window.innerWidth >= window.innerHeight) document.body.classList.remove('need-rotate'); });
 
 const saved = localStorage.getItem('sr_hub_user');
 if (saved) el<HTMLInputElement>('u').value = saved;
