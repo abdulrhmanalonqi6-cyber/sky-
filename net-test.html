@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>SKY RUNNER net test</title>
+<style>
+body{margin:0;background:#0b1020;color:#cfe;font:14px monospace;overflow:hidden;touch-action:none}
+#ui{position:fixed;top:0;left:0;right:0;padding:8px;background:#000a;z-index:2}
+input,button{font:16px monospace;padding:6px;margin:2px}
+canvas{display:block;width:100vw;height:100vh}
+</style></head><body>
+<div id="ui">
+  <input id="u" placeholder="username" size="10" autocapitalize="none">
+  <input id="p" type="password" placeholder="password" size="10">
+  <button id="go">Join</button>
+  <div id="st">idle. Drag on the screen to move.</div>
+</div>
+<canvas id="c"></canvas>
+<script type="module">
+import { NetClient } from '/src/net/NetClient.ts';
+const $ = (id) => document.getElementById(id);
+const cv = $('c'), ctx = cv.getContext('2d');
+function fit() { const d = devicePixelRatio || 1; cv.width = innerWidth * d; cv.height = innerHeight * d; }
+fit(); addEventListener('resize', fit);
+
+const base = 'http://' + location.hostname + ':8787';
+let status = 'idle', ping = 0, players = [], myId = '';
+const shown = new Map();
+const net = new NetClient(base, {
+  onStatus: (s) => { status = s; refresh(); },
+  onPing: (ms) => { ping = Math.round(ms); refresh(); },
+  onSnap: (list) => { players = list; myId = net.id; refresh(); },
+});
+function refresh() { $('st').textContent = status + ' | players ' + players.length + ' | ping ' + ping + ' ms'; }
+
+$('go').onclick = async () => {
+  try {
+    status = 'logging in...'; refresh();
+    await net.auth($('u').value.trim(), $('p').value);
+    net.connect();
+  } catch (e) { status = 'error: ' + e.message; refresh(); }
+};
+
+let ox = 0, oy = 0, dx = 0, dz = 0, down = false;
+cv.addEventListener('pointerdown', (e) => { down = true; ox = e.clientX; oy = e.clientY; });
+cv.addEventListener('pointermove', (e) => {
+  if (!down) return;
+  dx = Math.max(-1, Math.min(1, (e.clientX - ox) / 60));
+  dz = Math.max(-1, Math.min(1, (e.clientY - oy) / 60));
+});
+const stop = () => { down = false; dx = 0; dz = 0; };
+cv.addEventListener('pointerup', stop); cv.addEventListener('pointercancel', stop);
+setInterval(() => net.sendInput(dx, dz), 50);
+
+function draw() {
+  const W = cv.width, H = cv.height, s = Math.min(W, H) / 112;
+  ctx.fillStyle = '#0b1020'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#0ff6'; ctx.lineWidth = 2;
+  ctx.strokeRect(W / 2 - 50 * s, H / 2 - 50 * s, 100 * s, 100 * s);
+  for (const p of players) {
+    let q = shown.get(p.id);
+    if (!q) { q = { x: p.x, z: p.z }; shown.set(p.id, q); }
+    q.x += (p.x - q.x) * 0.3; q.z += (p.z - q.z) * 0.3;
+    const X = W / 2 + q.x * s, Y = H / 2 + q.z * s, me = p.id === myId;
+    ctx.fillStyle = me ? '#0ff' : '#f0a';
+    ctx.beginPath(); ctx.arc(X, Y, 8 * (devicePixelRatio || 1), 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = 12 * (devicePixelRatio || 1) + 'px monospace';
+    ctx.fillText(p.name, X + 12, Y - 10);
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+</script></body></html>

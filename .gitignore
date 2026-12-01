@@ -3,3 +3,4 @@ dist/
 src_backup_*/
 *.bak*
 .vercel/
+server/data/
