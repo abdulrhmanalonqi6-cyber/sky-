@@ -8,7 +8,9 @@
     "bot": "node src/bot.ts",
     "typecheck": "tsc --noEmit -p ."
   },
-  "dependencies": { "ws": "^8.18.0" },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
   "devDependencies": {
     "@types/node": "^20.14.0",
     "@types/ws": "^8.5.12",
