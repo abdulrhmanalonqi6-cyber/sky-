@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>SKY RUNNER VERSE - Hub</title>
+<style>
+html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font:14px monospace;color:#cfe}
+canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
+#top{position:fixed;top:0;left:0;right:0;padding:8px 10px;background:#000a;z-index:3}
+#login{margin-bottom:6px}
+input,button{font:16px monospace;padding:8px;margin:2px;border-radius:6px;border:1px solid #345;background:#fff;color:#000}
+button{background:#0ff;border:0;font-weight:bold}
+#pad{position:fixed;left:24px;bottom:calc(32px + env(safe-area-inset-bottom));width:150px;height:150px;border-radius:50%;background:#ffffff14;border:2px solid #0ff6;z-index:3;touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#0ff8}
+</style></head><body>
+<div id="top">
+  <div id="login">
+    <input id="u" placeholder="username" size="9" autocapitalize="none" autocomplete="off">
+    <input id="p" type="password" placeholder="password" size="9">
+    <button id="go">Join</button>
+  </div>
+  <div id="st">not connected</div>
+</div>
+<div id="pad"><div id="knob"></div></div>
+<script type="module" src="/src/hub/hub.ts"></script>
+</body></html>
